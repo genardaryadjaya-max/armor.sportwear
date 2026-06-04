@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply font-sans text-gray-800 antialiased;
+    }
+}
+
+@layer components {
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-yellow text-navy-900 font-semibold rounded-lg
+               hover:bg-brand-yellow-hover transition-all duration-200 shadow-md hover:shadow-lg
+               active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2;
+    }
+    .btn-navy {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-brand-navy text-white font-semibold rounded-lg
+               hover:bg-brand-navy-dark transition-all duration-200 shadow-md hover:shadow-lg
+               active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2;
+    }
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 border-2 border-brand-navy text-brand-navy font-semibold rounded-lg
+               hover:bg-brand-navy hover:text-white transition-all duration-200
+               active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-navy focus:ring-offset-2;
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white font-medium rounded-lg
+               hover:bg-red-700 transition-all duration-200 active:scale-95;
+    }
+    .btn-sm {
+        @apply px-4 py-2 text-sm;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+        @apply bg-white rounded-2xl shadow-card overflow-hidden transition-shadow duration-300 hover:shadow-card-hover;
+    }
+    .card-body {
+        @apply p-6;
+    }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-input {
+        @apply w-full px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-800
+               focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent
+               placeholder-gray-400 transition-all duration-200;
+    }
+    .form-label {
+        @apply block text-sm font-semibold text-gray-700 mb-1.5;
+    }
+    .form-error {
+        @apply text-red-500 text-xs mt-1;
+    }
+    .form-select {
+        @apply w-full px-4 py-3 border border-gray-200 rounded-xl bg-white text-gray-800
+               focus:outline-none focus:ring-2 focus:ring-brand-navy focus:border-transparent
+               transition-all duration-200 cursor-pointer;
+    }
+
+    /* ===== SIZE BUTTONS ===== */
+    .size-btn {
+        @apply w-12 h-12 flex items-center justify-center border-2 border-gray-200 rounded-lg text-sm font-semibold
+               hover:border-brand-navy hover:text-brand-navy cursor-pointer transition-all duration-200;
+    }
+    .size-btn.active {
+        @apply border-brand-navy bg-brand-navy text-white;
+    }
+    .size-btn.disabled {
+        @apply border-gray-100 text-gray-300 cursor-not-allowed bg-gray-50;
+    }
+
+    /* ===== BADGE PILLS ===== */
+    .badge-pill {
+        @apply px-4 py-2 border-2 border-gray-200 rounded-full text-sm font-medium cursor-pointer
+               hover:border-brand-navy hover:text-brand-navy transition-all duration-200;
+    }
+    .badge-pill.active {
+        @apply border-brand-navy bg-navy-50 text-brand-navy;
+    }
+
+    /* ===== ACCORDION ===== */
+    .accordion-header {
+        @apply flex items-center justify-between w-full py-4 text-sm font-semibold text-gray-800
+               border-b border-gray-100 hover:text-brand-navy transition-colors duration-200 cursor-pointer;
+    }
+    .accordion-body {
+        @apply py-4 text-sm text-gray-600 leading-relaxed border-b border-gray-100;
+    }
+
+    /* ===== ADMIN SIDEBAR ===== */
+    .sidebar-link {
+        @apply flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl
+               text-white/70 hover:bg-white/10 hover:text-white transition-all duration-200;
+    }
+    .sidebar-link.active {
+        @apply bg-white/15 text-white;
+    }
+
+    /* ===== STATUS BADGES ===== */
+    .status-badge {
+        @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+    }
+    .status-pending { @apply bg-yellow-100 text-yellow-800; }
+    .status-waiting { @apply bg-blue-100 text-blue-800; }
+    .status-paid { @apply bg-green-100 text-green-800; }
+    .status-processing { @apply bg-purple-100 text-purple-800; }
+    .status-shipped { @apply bg-indigo-100 text-indigo-800; }
+    .status-completed { @apply bg-emerald-100 text-emerald-800; }
+    .status-cancelled { @apply bg-red-100 text-red-800; }
+    .status-rejected { @apply bg-red-100 text-red-800; }
+
+    /* ===== TOAST NOTIFICATIONS ===== */
+    .toast {
+        @apply fixed bottom-6 right-6 z-50 px-6 py-4 rounded-xl shadow-xl text-white font-medium
+               animate-slide-up max-w-sm;
+    }
+    .toast-success { @apply bg-emerald-600; }
+    .toast-error { @apply bg-red-600; }
+    .toast-info { @apply bg-blue-600; }
+
+    /* ===== PRODUCT THUMBNAIL ===== */
+    .thumb-item {
+        @apply w-16 h-20 border-2 border-gray-200 rounded-lg overflow-hidden cursor-pointer
+               hover:border-brand-navy transition-all duration-200;
+    }
+    .thumb-item.active {
+        @apply border-brand-navy;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nav-link {
+        @apply text-sm font-medium text-white/80 hover:text-white transition-colors duration-200;
+    }
+    .nav-link.active {
+        @apply text-brand-yellow;
+    }
+
+    /* ===== TABLE ===== */
+    .table-header {
+        @apply px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider;
+    }
+    .table-cell {
+        @apply px-4 py-4 text-sm text-gray-700;
+    }
+}
+
+@layer utilities {
+    .text-gradient {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2a4f7c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .bg-navy-gradient {
+        background: linear-gradient(135deg, #0f2035 0%, #1e3a5f 50%, #2a4f7c 100%);
+    }
+    .hero-pattern {
+        background-image: radial-gradient(circle at 20% 50%, rgba(245,197,24,0.1) 0%, transparent 60%),
+                          radial-gradient(circle at 80% 20%, rgba(30,58,95,0.5) 0%, transparent 60%);
+    }
+    .scrollbar-hidden {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hidden::-webkit-scrollbar {
+        display: none;
+    }
+}
